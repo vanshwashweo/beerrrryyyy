@@ -5,7 +5,7 @@
 <div align="center">
   <p><strong>The Sweetest DEX on Blockchain. Fresh Liquidity. Dreamy Swaps. 🎀</strong></p>
   
-  [![BerrySwap CI](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml/badge.svg)](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml)
+  [![BerrySwap CI](https://github.com/vanshwashweo/beerrrryyyy/actions/workflows/ci.yml/badge.svg)](https://github.com/vanshwashweo/beerrrryyyy/actions/workflows/ci.yml)
   [![Netlify Deployment](https://img.shields.io/badge/Netlify-Deployed-ff4d6d?style=flat&logo=netlify)](https://chimerical-malabi-f43e3e.netlify.app/)
   [![License: MIT](https://img.shields.io/badge/License-MIT-ff85a2.svg)](https://opensource.org/licenses/MIT)
   [![Network: Testnet](https://img.shields.io/badge/Network-Testnet-ffb3c1.svg)](https://developers.stellar.org/docs/fundamentals-and-concepts/network-passphrases)
@@ -83,7 +83,7 @@ graph TD
 ### 2. Local Setup
 ```bash
 # Clone the repository
-git clone https://github.com/Garvitk06/blockchain-swap.git && cd blockchain-swap
+git clone https://github.com/vanshwashweo/beerrrryyyy.git && cd beerrrryyyy
 
 # Setup Frontend
 cd frontend && npm install
