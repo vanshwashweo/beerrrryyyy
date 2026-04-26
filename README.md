@@ -5,15 +5,15 @@
 <div align="center">
   <p><strong>The Sweetest DEX on Blockchain. Fresh Liquidity. Dreamy Swaps. 🎀</strong></p>
   
-  [![BerrySwap CI](https://github.com/vanshwashweo/beerrrryyyy/actions/workflows/ci.yml/badge.svg)](https://github.com/vanshwashweo/beerrrryyyy/actions/workflows/ci.yml)
-  [![Netlify Deployment](https://img.shields.io/badge/Netlify-Deployed-ff4d6d?style=flat&logo=netlify)](https://chimerical-malabi-f43e3e.netlify.app/)
+  [![BerrySwap CI](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml/badge.svg)](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml)
+  [![Netlify Deployment](https://img.shields.io/badge/Netlify-Deployed-ff4d6d?style=flat&logo=netlify)](https://jovial-fairy-fdf768.netlify.app/)
   [![License: MIT](https://img.shields.io/badge/License-MIT-ff85a2.svg)](https://opensource.org/licenses/MIT)
   [![Network: Testnet](https://img.shields.io/badge/Network-Testnet-ffb3c1.svg)](https://developers.stellar.org/docs/fundamentals-and-concepts/network-passphrases)
 </div>
 
 ---
 
-### 🌸 [Live Demo](https://chimerical-malabi-f43e3e.netlify.app/)
+### 🌸 [Live Demo](https://jovial-fairy-fdf768.netlify.app/)
 
 BerrySwap is a soft and dreamy Decentralized Exchange (DEX) protocol built on the Blockchain network using Soroban smart contracts. It enables sweet, atomic trading and liquidity provision with a high-fidelity "Coquette" aesthetic.
 
@@ -30,10 +30,6 @@ BerrySwap is a soft and dreamy Decentralized Exchange (DEX) protocol built on th
 ### 🍓 Trading Dashboard
 The main trading interface allows users to swap tokens with ease, featuring a real-time price chart and detailed token specifications.
 ![BerrySwap Dashboard](screenshots/dashboard.png)
-
-### 🎀 Management & Analytics
-The administrative hub provides a comprehensive overview of protocol health, including TVL, volume, and fee tracking.
-![BerrySwap Admin](screenshots/admin.png)
 
 ## 🏗️ Technical Architecture
 
@@ -83,7 +79,7 @@ graph TD
 ### 2. Local Setup
 ```bash
 # Clone the repository
-git clone https://github.com/vanshwashweo/beerrrryyyy.git && cd beerrrryyyy
+git clone https://github.com/Garvitk06/blockchain-swap.git && cd blockchain-swap
 
 # Setup Frontend
 cd frontend && npm install
