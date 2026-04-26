@@ -43,7 +43,7 @@ export const useAdmin = () => {
     const toastId = toast.loading("Preparing issuance transaction...");
     try {
       const account = await horizonServer.loadAccount(address);
-      const asset = new Asset("MTLSW", ISSUER_ADDRESS);
+      const asset = new Asset("BERRY", ISSUER_ADDRESS);
 
       const tx = new TransactionBuilder(account, {
         fee: BASE_FEE,
@@ -102,49 +102,49 @@ export const useAdmin = () => {
       }
 
       const account = await horizonServer.loadAccount(address);
-      const mtlswAsset = new Asset("MTLSW", ISSUER_ADDRESS);
+      const mtlswAsset = new Asset("BERRY", ISSUER_ADDRESS);
       const xlmAsset = Asset.native();
 
       // Diagnostic: Check balances
       const xlmBalance = parseFloat(account.balances.find((b: any) => b.asset_type === "native")?.balance || "0");
-      const mtlswBalance = parseFloat(account.balances.find((b: any) => b.asset_code === "MTLSW")?.balance || "0");
+      const mtlswBalance = parseFloat(account.balances.find((b: any) => b.asset_code === "BERRY")?.balance || "0");
 
       if (xlmBalance < 105) {
         throw new Error(`Insufficient XLM: You have ${xlmBalance} XLM, but need at least 105 XLM for the liquidity offers and reserves. Please use a faucet.`);
       }
 
       if (mtlswBalance < 100) {
-        throw new Error(`Insufficient MTLSW: You have ${mtlswBalance} MTLSW, but need 100 for the sell offer. Please Mint tokens from the Issuer first.`);
+        throw new Error(`Insufficient BERRY: You have ${mtlswBalance} BERRY, but need 100 for the sell offer. Please Mint tokens from the Issuer first.`);
       }
 
       const tx = new TransactionBuilder(account, {
         fee: BASE_FEE,
         networkPassphrase: NETWORK_DETAILS.networkPassphrase,
       })
-        // 1. Ensure Trustline: Needed for the non-issuer MM account to receive MTLSW
+        // 1. Ensure Trustline: Needed for the non-issuer MM account to receive BERRY
         .addOperation(
           Operation.changeTrust({
             asset: mtlswAsset,
             limit: "1000000"
           })
         )
-        // 2. Offer: Sell MTLSW for XLM (Providing MTLSW liquidity)
+        // 2. Offer: Sell BERRY for XLM (Providing BERRY liquidity)
         .addOperation(
           Operation.manageSellOffer({
             selling: mtlswAsset,
             buying: xlmAsset,
             amount: "100",
-            price: "2.0", // Sell 1 MTLSW for 2 XLM
+            price: "2.0", // Sell 1 BERRY for 2 XLM
             offerId: "0" 
           })
         )
-        // 3. Offer: Sell XLM for MTLSW (Providing XLM liquidity)
+        // 3. Offer: Sell XLM for BERRY (Providing XLM liquidity)
         .addOperation(
           Operation.manageSellOffer({
             selling: xlmAsset,
             buying: mtlswAsset,
             amount: "100",
-            price: "2.0", // Sell 1 XLM for 2 MTLSW (Buy 1 MTLSW for 0.5 XLM)
+            price: "2.0", // Sell 1 XLM for 2 BERRY (Buy 1 BERRY for 0.5 XLM)
             offerId: "0"
           })
         )
@@ -201,7 +201,7 @@ export const useAdmin = () => {
     const toastId = toast.loading("Initializing Wallet: Creating trustline...");
     try {
       const account = await horizonServer.loadAccount(address);
-      const mtlswAsset = new Asset("MTLSW", ISSUER_ADDRESS);
+      const mtlswAsset = new Asset("BERRY", ISSUER_ADDRESS);
 
       const tx = new TransactionBuilder(account, {
         fee: BASE_FEE,
@@ -227,7 +227,7 @@ export const useAdmin = () => {
 
       toast.success("Wallet Initialized!", { 
         id: toastId,
-        description: "You are now ready to receive MTLSW tokens."
+        description: "You are now ready to receive BERRY tokens."
       });
       return { status: "SUCCESS", hash: result.hash };
     } catch (e: any) {

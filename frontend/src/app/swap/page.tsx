@@ -28,7 +28,7 @@ export default function SwapPage() {
   const [sellAmount, setSellAmount] = useState("");
   const [buyAmount, setBuyAmount] = useState("");
   const [sellToken, setSellToken] = useState({ id: "XLM", symbol: "XLM", logo: "🚀" });
-  const [buyToken, setBuyToken] = useState({ id: "MTLSW", symbol: "MTLSW", logo: "⚙️" });
+  const [buyToken, setBuyToken] = useState({ id: "BERRY", symbol: "BERRY", logo: "🍓" });
   const [isTokenSelectorOpen, setIsTokenSelectorOpen] = useState(false);
   const [selectorTarget, setSelectorTarget] = useState<"sell" | "buy">("sell");
   const [isSlippageOpen, setIsSlippageOpen] = useState(false);
@@ -127,11 +127,11 @@ export default function SwapPage() {
 
       // Calculate new reserves (AMM x * y = k)
       // For this demo, we assume initial reserves are 10,000 : 1,000
-      const currentReserves = { XLM: 10000, MTLSW: 1000 };
+      const currentReserves = { XLM: 10000, BERRY: 1000 };
       const amtIn = parseFloat(sellAmount);
       const amtOut = parseFloat(buyAmount);
       const newResA = sellToken.symbol === "XLM" ? currentReserves.XLM + amtIn : currentReserves.XLM - amtOut;
-      const newResB = sellToken.symbol === "MTLSW" ? currentReserves.MTLSW + amtIn : currentReserves.MTLSW - amtOut;
+      const newResB = sellToken.symbol === "BERRY" ? currentReserves.BERRY + amtIn : currentReserves.BERRY - amtOut;
 
       // Persist to MongoDB
       await Promise.all([
@@ -150,7 +150,7 @@ export default function SwapPage() {
           method: "PATCH",
           body: JSON.stringify({
             xlmReserve: newResA.toString(),
-            mtlswReserve: newResB.toString(),
+            berryReserve: newResB.toString(),
             volume24h: 482000 + (sellToken.symbol === "XLM" ? amtIn : amtOut * 10)
           })
         })
@@ -161,39 +161,39 @@ export default function SwapPage() {
   };
 
   const getImpactColor = (impact: number) => {
-    if (impact < 1) return "text-industrial-silver";
-    if (impact < 3) return "text-industrial-gray opacity-80";
-    return "text-industrial-gray brightness-50";
+    if (impact < 1) return "text-strawberry-red";
+    if (impact < 3) return "text-deep-berry opacity-80";
+    return "text-deep-berry brightness-50";
   };
 
   return (
-    <div className="bg-industrial-charcoal min-h-screen text-industrial-silver pt-24 pb-12 font-mono uppercase selection:bg-industrial-silver/20">
+    <div className="bg-strawberry-cream min-h-screen text-deep-berry pt-24 pb-12 font-bold selection:bg-strawberry-pink/40">
       <Navbar />
-      <div className="absolute top-0 left-0 w-full h-[600px] opacity-10 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-[600px] opacity-10 pointer-events-none grid-background" />
 
       <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row justify-center items-start gap-8 relative z-10 pt-8">
         
         {/* Left Side: Chart & Info */}
         <div className="hidden lg:flex flex-col gap-6 w-[300px]">
-          <div className="plate p-6 h-[300px]">
+          <div className="plate p-6 h-[300px] bg-white">
             <PriceChart />
           </div>
-          <div className="plate p-6">
-            <h3 className="flex items-center gap-2 text-[10px] mb-4 tracking-widest text-industrial-gray">
-               <Info size={14} className="text-industrial-silver" /> POOL_SPECIFICATIONS
+          <div className="plate p-6 bg-white">
+            <h3 className="flex items-center gap-2 text-[10px] mb-4 tracking-widest text-deep-berry">
+               <Info size={14} className="text-strawberry-red" /> BERRY_SPECIFICATIONS
             </h3>
             <div className="space-y-3 text-[10px]">
                 <div className="flex justify-between">
-                   <span className="text-industrial-gray">LIQUIDITY_DEPTH</span>
-                   <span className="text-industrial-silver">$2.4M</span>
+                   <span className="text-deep-berry/70">FRUIT_DEPTH</span>
+                   <span className="text-strawberry-red">$2.4M</span>
                 </div>
                 <div className="flex justify-between">
-                   <span className="text-industrial-gray">VOLUME_24H</span>
-                   <span className="text-industrial-silver">$482k</span>
+                   <span className="text-deep-berry/70">BERRY_VOLUME_24H</span>
+                   <span className="text-strawberry-red">$482k</span>
                 </div>
                 <div className="flex justify-between">
-                   <span className="text-industrial-gray">FEES_24H</span>
-                   <span className="text-industrial-silver">$1.4k</span>
+                   <span className="text-deep-berry/70">SWEET_FEES_24H</span>
+                   <span className="text-strawberry-red">$1.4k</span>
                 </div>
             </div>
           </div>
@@ -201,16 +201,19 @@ export default function SwapPage() {
 
         {/* Center: Swap Card */}
         <div className="flex-1 flex justify-center w-full">
-          <GlassCard className="w-full max-w-[480px] p-8 bg-industrial-steel border-industrial-border">
+          <GlassCard className="w-full max-w-[480px] p-8 bg-soft-pink/50 backdrop-blur-md border-berry-border relative overflow-hidden">
+            {/* Bow Decoration */}
+            <div className="absolute -top-4 -right-4 text-4xl rotate-12 opacity-20">🎀</div>
+            
             {/* Header */}
             <div className="flex justify-between items-center mb-8">
-              <h2 className="text-xl font-black tracking-tighter text-industrial-silver">TERMINAL_SWAP</h2>
+              <h2 className="text-xl font-black tracking-tighter text-strawberry-red">BERRY_SWAP 🍓</h2>
               <div className="flex gap-2">
                 <button 
                   onClick={() => setIsSlippageOpen(true)}
-                  className="p-2 recessed hover:brightness-125 transition-all"
+                  className="p-2 recessed hover:scale-110 transition-all bg-white"
                 >
-                  <Settings2 size={18} className="text-industrial-gray" />
+                  <Settings2 size={18} className="text-strawberry-red" />
                 </button>
               </div>
             </div>
@@ -218,14 +221,14 @@ export default function SwapPage() {
             {/* Inputs */}
             <div className="space-y-2 relative">
               {/* From */}
-              <div className="p-6 recessed group transition-all">
+              <div className="p-6 recessed group transition-all bg-white/80">
                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-[9px] font-black tracking-widest text-industrial-gray">DEBIT_ACCOUNT</span>
-                  <div className="text-[9px] text-industrial-gray">
-                    BAL: <span className="text-industrial-silver">{balances[sellToken.symbol as keyof typeof balances] || 0}</span>
+                  <span className="text-[9px] font-black tracking-widest text-deep-berry">YOUR_BASKET</span>
+                  <div className="text-[9px] text-deep-berry">
+                    BAL: <span className="text-strawberry-red">{balances[sellToken.symbol as keyof typeof balances] || 0}</span>
                     <button 
                       onClick={() => setSellAmount((balances[sellToken.symbol as keyof typeof balances] || 0).toString())}
-                      className="ml-2 text-industrial-silver underline font-black hover:brightness-125"
+                      className="ml-2 text-strawberry-red underline font-black hover:brightness-125"
                     >
                       MAX
                     </button>
@@ -237,15 +240,15 @@ export default function SwapPage() {
                     placeholder="0.00"
                     value={sellAmount}
                     onChange={(e) => setSellAmount(e.target.value)}
-                    className="bg-transparent text-4xl font-black outline-none w-full placeholder:text-industrial-gray text-industrial-silver"
+                    className="bg-transparent text-4xl font-black outline-none w-full placeholder:text-strawberry-pink text-strawberry-red"
                   />
                   <button 
                     onClick={() => { setSelectorTarget("sell"); setIsTokenSelectorOpen(true); }}
-                    className="flex items-center gap-2 plate px-4 py-2 transition-all active:scale-95"
+                    className="flex items-center gap-2 plate px-4 py-2 transition-all active:scale-95 bg-white"
                   >
                     <span className="text-xl">{sellToken.logo}</span>
-                    <span className="font-black text-industrial-silver">{sellToken.symbol}</span>
-                    <ChevronDown size={16} className="text-industrial-gray" />
+                    <span className="font-black text-strawberry-red">{sellToken.symbol}</span>
+                    <ChevronDown size={16} className="text-deep-berry" />
                   </button>
                 </div>
               </div>
@@ -259,37 +262,37 @@ export default function SwapPage() {
                     setSellToken(buyToken);
                     setBuyToken(temp);
                   }}
-                  className="p-3 plate bg-industrial-steel text-industrial-silver shadow-xl active:translate-y-[1px]"
+                  className="p-3 plate bg-white text-strawberry-red shadow-berry active:scale-90"
                 >
                   <ArrowLeftRight size={20} />
                 </motion.button>
               </div>
 
               {/* To */}
-              <div className="p-6 recessed group transition-all pt-8">
+              <div className="p-6 recessed group transition-all pt-8 bg-white/80">
                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-[9px] font-black tracking-widest text-industrial-gray">CREDIT_ACCOUNT</span>
-                  <div className="text-[9px] text-industrial-gray">
-                    BAL: <span className="text-industrial-silver">{(balances[buyToken.symbol as keyof typeof balances] || 0).toLocaleString()}</span>
+                  <span className="text-[9px] font-black tracking-widest text-deep-berry">FRESH_FRUIT</span>
+                  <div className="text-[9px] text-deep-berry">
+                    BAL: <span className="text-strawberry-red">{(balances[buyToken.symbol as keyof typeof balances] || 0).toLocaleString()}</span>
                   </div>
                 </div>
                 <div className="flex justify-between items-center gap-4">
-                  <div className="text-4xl font-black w-full truncate h-10 flex items-center text-industrial-silver">
+                  <div className="text-4xl font-black w-full truncate h-10 flex items-center text-strawberry-red">
                     {isQuoting ? (
-                      <Loader2 className="animate-spin text-industrial-gray" size={24} />
+                      <Loader2 className="animate-spin text-strawberry-pink" size={24} />
                     ) : buyAmount ? (
                       buyAmount
                     ) : (
-                      <span className="text-industrial-gray opacity-30">0.00</span>
+                      <span className="text-strawberry-pink opacity-30">0.00</span>
                     )}
                   </div>
                   <button 
                     onClick={() => { setSelectorTarget("buy"); setIsTokenSelectorOpen(true); }}
-                    className="flex items-center gap-2 plate px-4 py-2 transition-all active:scale-95"
+                    className="flex items-center gap-2 plate px-4 py-2 transition-all active:scale-95 bg-white"
                   >
                     <span className="text-xl">{buyToken.logo}</span>
-                    <span className="font-black text-industrial-silver">{buyToken.symbol}</span>
-                    <ChevronDown size={16} className="text-industrial-gray" />
+                    <span className="font-black text-strawberry-red">{buyToken.symbol}</span>
+                    <ChevronDown size={16} className="text-deep-berry" />
                   </button>
                 </div>
               </div>
@@ -304,19 +307,19 @@ export default function SwapPage() {
                   exit={{ height: 0, opacity: 0 }}
                   className="mt-6 space-y-3 overflow-hidden text-[10px]"
                 >
-                   <div className="flex justify-between items-center text-industrial-gray">
-                      <span>EXCHANGE_RATE</span>
-                      <span className="font-black text-industrial-silver">
+                   <div className="flex justify-between items-center text-deep-berry/70">
+                      <span>SWEET_RATE</span>
+                      <span className="font-black text-strawberry-red">
                         {isQuoting ? "..." : `1 ${sellToken.symbol} = ${(parseFloat(buyAmount) / (parseFloat(sellAmount) || 1)).toFixed(4)} ${buyToken.symbol}`}
                       </span>
                    </div>
-                   <div className="flex justify-between items-center text-industrial-gray">
-                      <span>PRICE_IMPACT</span>
+                   <div className="flex justify-between items-center text-deep-berry/70">
+                      <span>BERRY_IMPACT</span>
                       <span className={`font-black ${getImpactColor(priceImpact)}`}>{poolLoading ? "..." : `${priceImpact.toFixed(2)}%`}</span>
                    </div>
-                   <div className="flex justify-between items-center text-industrial-gray">
+                   <div className="flex justify-between items-center text-deep-berry/70">
                       <span>SLIPPAGE_TOLERANCE</span>
-                      <span className="font-black text-industrial-silver">{slippage}%</span>
+                      <span className="font-black text-strawberry-red">{slippage}%</span>
                    </div>
                 </motion.div>
               )}
@@ -326,21 +329,21 @@ export default function SwapPage() {
             <button 
               onClick={handleSwap}
               disabled={(status !== "IDLE" && status !== "SUCCESS" && status !== "ERROR") || isCheckingTrust}
-              className={`w-full py-5 font-black uppercase tracking-tighter text-lg mt-8 transition-all flex items-center justify-center gap-2 plate ${
+              className={`w-full py-5 font-black uppercase tracking-tighter text-lg mt-8 transition-all flex items-center justify-center gap-2 btn-industrial rounded-3xl ${
                 address 
-                  ? "bg-industrial-silver text-industrial-charcoal active:translate-y-[2px]" 
-                  : "bg-industrial-steel text-industrial-gray opacity-50"
+                  ? "bg-strawberry-red text-white" 
+                  : "bg-soft-pink text-deep-berry opacity-50"
               }`}
             >
               <span className="z-10 flex items-center gap-2">
                 {isCheckingTrust ? (
                   <Loader2 size={24} className="animate-spin" />
                 ) : !address ? (
-                  "INITIALIZE_TERMINAL"
+                  "PREPARE_BASKET 🧺"
                 ) : !hasTrust ? (
-                  `AUTHORIZE_${buyToken.symbol}`
+                  `ADOPT_${buyToken.symbol} 🍓`
                 ) : status === "IDLE" || status === "SUCCESS" || status === "ERROR" ? (
-                  "EXECUTE_TRANSACTION"
+                  "SWAP_WITH_LOVE 💖"
                 ) : (
                   <>
                     <Loader2 size={24} className="animate-spin" />
@@ -357,7 +360,7 @@ export default function SwapPage() {
                  animate={{ opacity: 1 }}
                  href={`https://blockchain.expert/explorer/testnet/tx/${txHash}`}
                  target="_blank"
-                 className="flex items-center justify-center gap-2 mt-6 text-[10px] text-industrial-gray hover:text-industrial-silver transition-colors font-black tracking-widest"
+                 className="flex items-center justify-center gap-2 mt-6 text-[10px] text-deep-berry/50 hover:text-strawberry-red transition-colors font-black tracking-widest"
                >
                  VIEW_ON_EXPLORER <ExternalLink size={10} />
                </motion.a>

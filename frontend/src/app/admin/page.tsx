@@ -127,7 +127,7 @@ export default function AdminPage() {
                   <p className="text-[9px] text-deep-berry/70 leading-tight uppercase font-black">
                     FUNCTIONS_IN_THIS_MODULE_PERMANENTLY_ALTER_SWEETNESS. PROCEED_WITH_LOVE.
                   </p>
-                  <button className="btn-berry mt-4 text-[10px] font-black px-4 py-2 bg-strawberry-red text-white rounded-xl">
+                  <button className="btn-industrial mt-4 text-[10px] font-black px-4 py-2 bg-strawberry-red text-white rounded-xl">
                     SUSPEND_GARDEN
                   </button>
                </div>

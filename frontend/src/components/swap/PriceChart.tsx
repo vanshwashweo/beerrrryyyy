@@ -22,22 +22,22 @@ const MOCK_DATA = [
 
 export default function PriceChart() {
   return (
-    <div className="h-full w-full flex flex-col font-mono">
+    <div className="h-full w-full flex flex-col font-bold">
       <div className="flex justify-between items-center mb-6 px-2">
         <div>
-          <div className="text-[10px] text-industrial-gray uppercase tracking-widest mb-1">PAIR: XLM_MTLSW</div>
-          <div className="text-xl font-bold text-industrial-silver">0.132 <span className="text-[10px] text-industrial-gray font-normal ml-1">▲ 2.4%</span></div>
+          <div className="text-[10px] text-deep-berry/70 uppercase tracking-widest mb-1 font-black">BOUQUET: XLM / BERRY 🍓</div>
+          <div className="text-xl font-black text-strawberry-red">0.132 <span className="text-[10px] text-strawberry-pink font-bold ml-1">▲ 2.4%</span></div>
         </div>
         <div className="flex gap-1">
           {["1H", "1D", "1W"].map(t => (
-            <button key={t} className={`px-2 py-1 plate text-[9px] font-bold transition-all ${t === "1D" ? "bg-industrial-silver text-industrial-charcoal" : "text-industrial-gray hover:brightness-125"}`}>
+            <button key={t} className={`px-2 py-1 plate text-[9px] font-black transition-all rounded-lg ${t === "1D" ? "bg-strawberry-red text-white" : "bg-strawberry-cream text-strawberry-red hover:bg-soft-pink"}`}>
               {t}
             </button>
           ))}
         </div>
       </div>
       
-      <div className="flex-1 w-full min-h-[150px] recessed p-2">
+      <div className="flex-1 w-full min-h-[150px] recessed p-2 bg-strawberry-cream/30 rounded-xl">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={MOCK_DATA}>
             <XAxis 
@@ -49,17 +49,17 @@ export default function PriceChart() {
               hide 
             />
             <Tooltip 
-              contentStyle={{ backgroundColor: '#121212', borderColor: '#333', borderRadius: '0px', border: '1px solid #333' }}
-              itemStyle={{ color: '#E2E2E2', fontWeight: 'bold', fontSize: '10px' }}
-              labelStyle={{ color: '#A0A0A0', fontSize: '8px' }}
+              contentStyle={{ backgroundColor: '#FFF0F3', borderColor: '#FFB3C1', borderRadius: '12px' }}
+              itemStyle={{ color: '#FF4D6D', fontWeight: 'black', fontSize: '10px' }}
+              labelStyle={{ color: '#FF85A2', fontSize: '8px' }}
             />
             <Line 
               type="stepAfter" 
               dataKey="price" 
-              stroke="#E2E2E2" 
-              strokeWidth={2}
+              stroke="#FF4D6D" 
+              strokeWidth={3}
               dot={false}
-              activeDot={{ r: 4, fill: "#E2E2E2", stroke: "#000" }}
+              activeDot={{ r: 5, fill: "#FF4D6D", stroke: "#FFF" }}
             />
           </LineChart>
         </ResponsiveContainer>

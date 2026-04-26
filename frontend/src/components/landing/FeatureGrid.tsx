@@ -2,25 +2,25 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Cpu, Coins, Layers, Activity } from "lucide-react";
+import { Heart, Sparkles, Flower } from "lucide-react";
 
 const features = [
   {
-    title: "INSTANT_SWAPS",
-    desc: "Lightning-fast token exchanges on the Soroban network with rigid precision and zero friction.",
-    icon: <Coins size={24} />,
+    title: "SWEET_SWAPS",
+    desc: "Lightning-fast token exchanges on the Soroban network with love and zero friction.",
+    icon: <Heart size={24} />,
     className: ""
   },
   {
-    title: "LIQUIDITY_MINING",
-    desc: "Deposit assets into the protocol vault and earn programmed yield from network activity.",
-    icon: <Layers size={24} />,
+    title: "BERRY_LIQUIDITY",
+    desc: "Deposit assets into our sweet protocol and earn yield from network activity.",
+    icon: <Flower size={24} />,
     className: ""
   },
   {
-    title: "SOROBAN_POWERED",
-    desc: "Forged with next-generation smart contract technology. Secure. Scalable. Transparent.",
-    icon: <Cpu size={24} />,
+    title: "SOROBAN_MAGIC",
+    desc: "Powered by next-generation smart contract technology. Secure. Scalable. Dreamy.",
+    icon: <Sparkles size={24} />,
     className: ""
   }
 ];
@@ -29,9 +29,9 @@ export default function FeatureGrid() {
   return (
     <section id="features" className="py-24 max-w-7xl mx-auto px-6">
       <div className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-black mb-4 text-industrial-silver uppercase tracking-tighter">PROTOCOL_ENGINE</h2>
-        <p className="text-industrial-gray max-w-xl mx-auto text-sm font-mono uppercase">
-          Metal-Swap utilizes high-performance Soroban infrastructure to deliver industrial-grade DeFi solutions.
+        <h2 className="text-4xl md:text-5xl font-black mb-4 text-strawberry-red tracking-tight">BERRY_PROTOCOL</h2>
+        <p className="text-deep-berry max-w-xl mx-auto text-sm font-bold uppercase">
+          BerrySwap utilizes high-performance Soroban infrastructure to deliver soft and dreamy DeFi solutions.
         </p>
       </div>
 
@@ -43,13 +43,13 @@ export default function FeatureGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1, duration: 0.2 }}
-            className={`plate p-8 transition-all ${f.className}`}
+            className={`plate p-8 transition-all hover:scale-105 ${f.className}`}
           >
-            <div className="w-12 h-12 recessed flex items-center justify-center mb-6 group-hover:brightness-125 transition-all">
-              {React.cloneElement(f.icon as React.ReactElement, { className: "text-industrial-silver" })}
+            <div className="w-12 h-12 recessed flex items-center justify-center mb-6 bg-soft-pink border-berry-border">
+              {React.cloneElement(f.icon as React.ReactElement, { className: "text-strawberry-red" })}
             </div>
-            <h3 className="text-xl font-black mb-3 text-industrial-silver uppercase tracking-tight">{f.title}</h3>
-            <p className="text-industrial-gray leading-tight text-xs font-mono uppercase">
+            <h3 className="text-xl font-black mb-3 text-strawberry-red tracking-tight">{f.title}</h3>
+            <p className="text-deep-berry leading-tight text-xs font-bold uppercase">
               {f.desc}
             </p>
           </motion.div>

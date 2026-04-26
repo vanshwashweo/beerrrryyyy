@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Coins, Loader2, CheckCircle2, AlertCircle, Sparkles } from "lucide-react";
+import { Coins, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import GlassCard from "../shared/GlassCard";
 import StatusBadge from "../shared/StatusBadge";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useBlockchain } from "@/hooks/useBlockchain";
@@ -28,7 +29,7 @@ function RecipientStatus({ address }: { address: string }) {
 
   if (status === "checking") return <Loader2 className="animate-spin text-strawberry-pink" size={16} />;
   return status === "valid" ? (
-    <StatusBadge type="success">VALID_GARDEN_TRUST</StatusBadge>
+    <StatusBadge type="success">HAPPY_TRUSTLINE</StatusBadge>
   ) : (
     <StatusBadge type="error">MISSING_TRUSTLINE</StatusBadge>
   );
@@ -41,7 +42,7 @@ export default function MintCard() {
   const [amount, setAmount] = useState("");
   const [loading, setLoading] = useState(false);
   
-  const MM_ADDRESS = "GC7SEQUPZUQSFX4HZECHCF5CSD7VYUVXCDREQBHQVS5BLDCOESCD33HL";
+  const MM_ADDRESS = "GCGUQ2F6LKRCD6PUDJKTVNGNEFVGJJPLBM7L64I5YFM7SBQGGXNXMVUM";
   const isIssuer = address && address === ISSUER_ADDRESS;
   const isNotIssuer = address && !isIssuer;
 
@@ -114,37 +115,36 @@ export default function MintCard() {
 
   return (
     <div className="bg-white p-8 plate border-berry-border relative overflow-hidden group font-bold">
-      <div className="absolute -top-4 -right-4 text-4xl rotate-12 opacity-10 group-hover:opacity-20 transition-opacity">🍓</div>
-      
+      <div className="absolute -top-4 -right-4 text-4xl rotate-12 opacity-10 group-hover:opacity-20 transition-opacity">🎀</div>
       <div className="flex justify-between items-center mb-6 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-strawberry-cream rounded-2xl">
-            <Coins className="text-strawberry-red" size={20} />
+          <div className="p-3 recessed text-strawberry-red bg-strawberry-cream rounded-xl">
+            <Coins size={20} />
           </div>
           <div>
-            <h3 className="text-xl font-black text-strawberry-red uppercase tracking-tight">BERRY_MINT 🍓</h3>
-            <p className="text-[10px] text-deep-berry/70 font-black uppercase tracking-tight">GARDEN_ASSET_ISSUANCE_MODULE</p>
+            <h3 className="text-lg font-black text-strawberry-red uppercase tracking-tight">BERRY_MINT 🍓</h3>
+            <p className="text-[9px] text-deep-berry/70 font-black uppercase">MINT_SWEET_BERRIES_TO_GARDEN_WALLETS</p>
           </div>
         </div>
-        <StatusBadge type="live">FLOWERS_READY</StatusBadge>
+        <StatusBadge type="info">READY_FOR_PICKING</StatusBadge>
       </div>
 
       <div className="space-y-4 relative z-10">
         <div>
-          <label className="text-[10px] font-black uppercase tracking-widest text-deep-berry/60 mb-2 block">GARDENER_ID</label>
-          <div className="w-full recessed px-6 py-4 text-[10px] text-deep-berry bg-strawberry-cream/30 overflow-hidden text-ellipsis rounded-2xl">
-            {address || "NOT_ESTABLISHED"}
+          <label className="text-[9px] font-black uppercase tracking-widest text-deep-berry/50 mb-2 block">_GARDENER_ID</label>
+          <div className="w-full recessed px-6 py-4 text-[10px] text-deep-berry/70 overflow-hidden text-ellipsis bg-strawberry-cream/30 rounded-xl">
+            {address || "NOT_CONNECTED"}
           </div>
         </div>
 
         <div className="relative group/input">
-           <label className="text-[10px] font-black uppercase tracking-widest text-deep-berry/60 mb-2 block">RECIPIENT_BASKET</label>
+           <label className="text-[9px] font-black uppercase tracking-widest text-deep-berry/50 mb-2 block">_RECIPIENT_BASKET</label>
            <input 
             type="text"
             placeholder="G..."
             value={recipient}
             onChange={(e) => setRecipient(e.target.value)}
-            className="w-full recessed px-6 py-4 outline-none text-[10px] text-deep-berry bg-white rounded-2xl pr-32 focus:border-strawberry-pink transition-colors"
+            className="w-full recessed px-6 py-4 outline-none text-[10px] text-deep-berry font-bold pr-32 bg-strawberry-cream/30 rounded-xl focus:border-strawberry-pink border border-transparent transition-all"
           />
           {recipient && recipient.length === 56 && (
             <div className="absolute right-4 bottom-3">
@@ -154,23 +154,20 @@ export default function MintCard() {
         </div>
 
         <div>
-          <label className="text-[10px] font-black uppercase tracking-widest text-deep-berry/60 mb-2 block">SWEET_QUANTITY</label>
-          <div className="relative">
-            <input 
-              type="number"
-              placeholder="0.00"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="w-full recessed px-6 py-4 outline-none font-black text-2xl text-strawberry-red bg-white rounded-2xl focus:border-strawberry-pink transition-colors"
-            />
-            <div className="absolute right-6 top-1/2 -translate-y-1/2 text-xs font-black text-strawberry-pink">BERRY</div>
-          </div>
+          <label className="text-[9px] font-black uppercase tracking-widest text-deep-berry/50 mb-2 block">_MINT_QUANTITY</label>
+          <input 
+            type="number"
+            placeholder="0.00"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            className="w-full recessed px-6 py-4 outline-none font-black text-xl text-strawberry-red bg-strawberry-cream/30 rounded-xl focus:border-strawberry-pink border border-transparent transition-all"
+          />
         </div>
 
         {isNotIssuer && (
-          <div className="recessed p-4 flex items-start gap-3 bg-strawberry-cream/50 border-strawberry-pink/30">
+          <div className="recessed p-4 flex items-start gap-3 bg-soft-pink/20 rounded-xl">
             <AlertCircle className="text-strawberry-red shrink-0 mt-0.5" size={16} />
-            <div className="text-[9px] text-deep-berry leading-tight font-black uppercase">
+            <div className="text-[9px] text-strawberry-red leading-tight font-black uppercase">
               <strong>IDENTITY_MISMATCH:</strong> ONLY_PRIMARY_ISSUER_HAS_MINT_AUTHORITY.
             </div>
           </div>
@@ -179,13 +176,13 @@ export default function MintCard() {
         <button
           onClick={handleMint}
           disabled={!!(loading || isNotIssuer)}
-          className="btn-berry w-full py-4 bg-strawberry-red text-white font-black flex items-center justify-center gap-2 uppercase tracking-widest rounded-2xl shadow-berry active:scale-95 transition-all"
+          className="btn-industrial w-full py-4 bg-strawberry-red text-white font-black flex items-center justify-center gap-2 uppercase tracking-widest rounded-2xl shadow-berry active:scale-95 transition-all"
         >
           {loading ? (
             <Loader2 className="animate-spin" size={20} />
           ) : (
             <>
-              <Sparkles size={20} /> MINT_SWEET_BERRIES ✨
+              <CheckCircle2 size={20} /> MINT_SWEET_BERRIES ✨
             </>
           )}
         </button>

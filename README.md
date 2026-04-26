@@ -27,9 +27,13 @@ BerrySwap is a soft and dreamy Decentralized Exchange (DEX) protocol built on th
 
 ## 📱 Visual Showcase
 
-| Main Trading Dashboard | Mobile Interface & Garden Control |
-|:---:|:---:|
-| ![BerrySwap Dashboard](screenshots/dashboard.png) | ![BerrySwap Admin](screenshots/admin.png) |
+### 🍓 Trading Dashboard
+The main trading interface allows users to swap tokens with ease, featuring a real-time price chart and detailed token specifications.
+![BerrySwap Dashboard](screenshots/dashboard.png)
+
+### 🎀 Management & Analytics
+The administrative hub provides a comprehensive overview of protocol health, including TVL, volume, and fee tracking.
+![BerrySwap Admin](screenshots/admin.png)
 
 ## 🏗️ Technical Architecture
 

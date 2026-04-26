@@ -5,9 +5,9 @@ import Pool from "@/models/Pool";
 export async function GET() {
   try {
     await connectDB();
-    const stats = await Pool.findOne({ poolId: "XLM-MTLSW" });
+    const stats = await Pool.findOne({ poolId: "XLM-BERRY" });
     return NextResponse.json(stats || { 
-      poolId: "XLM-MTLSW",
+      poolId: "XLM-BERRY",
       xlmReserve: "1000000",
       mtlswReserve: "50000",
       totalShares: "100000",
@@ -24,7 +24,7 @@ export async function PATCH(req: Request) {
     await connectDB();
     const body = await req.json();
     const stats = await Pool.findOneAndUpdate(
-      { poolId: "XLM-MTLSW" },
+      { poolId: "XLM-BERRY" },
       { $set: body, lastUpdated: new Date() },
       { upsert: true, new: true }
     );

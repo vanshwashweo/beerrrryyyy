@@ -8,12 +8,25 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "industrial-charcoal": "#121212",
-        "industrial-steel": "#222222",
-        "industrial-recessed": "#0A0A0A",
-        "industrial-border": "#333333",
-        "industrial-silver": "#E2E2E2",
-        "industrial-gray": "#A0A0A0",
+        "strawberry-red": "#FF4D6D",
+        "strawberry-pink": "#FFB3C1",
+        "strawberry-cream": "#FFF9F2",
+        "soft-pink": "#FFECF1",
+        "deep-berry": "#590D22",
+        "berry-border": "#FFC4D6",
+      },
+      fontFamily: {
+        sans: ["Quicksand", "sans-serif"],
+        rounded: ["Quicksand", "sans-serif"],
+        script: ["Pacifico", "cursive"],
+      },
+      borderRadius: {
+        "4xl": "2rem",
+        "5xl": "3rem",
+      },
+      boxShadow: {
+        "berry": "0 10px 30px -10px rgba(255, 77, 109, 0.2)",
+        "berry-hover": "0 20px 40px -15px rgba(255, 77, 109, 0.3)",
       },
     },
   },

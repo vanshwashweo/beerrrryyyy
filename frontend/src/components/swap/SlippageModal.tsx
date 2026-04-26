@@ -27,34 +27,36 @@ export default function SlippageModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-industrial-charcoal/80 z-[100]"
+            className="fixed inset-0 bg-deep-berry/60 backdrop-blur-sm z-[100]"
           />
           <motion.div 
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm plate p-6 z-[101] shadow-2xl"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm plate p-6 z-[101] shadow-2xl bg-white relative overflow-hidden"
           >
+            <div className="absolute -top-4 -right-4 text-4xl rotate-12 opacity-20">🎀</div>
+            
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-lg font-black uppercase tracking-tighter flex items-center gap-2 text-industrial-silver">
-                <Settings2 size={18} className="text-industrial-silver" />
-                PROTOCOL_CONFIG
+              <h2 className="text-lg font-black tracking-tighter flex items-center gap-2 text-strawberry-red">
+                <Settings2 size={18} className="text-strawberry-red" />
+                BERRY_SETTINGS
               </h2>
-              <button onClick={onClose} className="p-2 recessed hover:brightness-125 transition-all">
-                <X size={20} className="text-industrial-gray" />
+              <button onClick={onClose} className="p-2 recessed hover:scale-110 transition-all bg-strawberry-cream">
+                <X size={20} className="text-strawberry-red" />
               </button>
             </div>
 
             <div className="space-y-6">
               <div>
-                <label className="text-[10px] font-mono text-industrial-gray mb-3 block uppercase tracking-widest">SLIPPAGE_TOLERANCE</label>
+                <label className="text-[10px] font-bold text-deep-berry/70 mb-3 block uppercase tracking-widest">MAX_SQUISH (SLIPPAGE)</label>
                 <div className="flex gap-1">
                   {PRESETS.map((p) => (
                     <button
                       key={p}
                       onClick={() => { onChange(p); setCustom(p.toString()); }}
-                      className={`flex-1 py-3 font-mono text-xs transition-all ${
-                        value === p ? "bg-industrial-silver text-industrial-charcoal" : "recessed text-industrial-gray"
+                      className={`flex-1 py-3 font-black text-xs transition-all rounded-xl ${
+                        value === p ? "bg-strawberry-red text-white" : "recessed bg-strawberry-cream text-strawberry-red"
                       }`}
                     >
                       {p}%
@@ -69,23 +71,23 @@ export default function SlippageModal({
                         setCustom(e.target.value);
                         onChange(parseFloat(e.target.value) || 0.5);
                       }}
-                      className="w-full h-full recessed px-3 outline-none text-right font-mono text-xs text-industrial-silver"
+                      className="w-full h-full recessed px-3 outline-none text-right font-black text-xs text-strawberry-red bg-strawberry-cream/50 rounded-xl"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 recessed bg-industrial-recessed/50 border-industrial-border/50">
-                <p className="text-[9px] font-mono text-industrial-gray leading-tight uppercase">
-                  Execution will terminate if price deviation exceeds selected threshold.
+              <div className="p-4 recessed bg-soft-pink/20 border-strawberry-pink/30 rounded-xl">
+                <p className="text-[9px] font-bold text-deep-berry/70 leading-tight uppercase">
+                  Execution will terminate if berry squishiness exceeds selected threshold.
                 </p>
               </div>
 
               <button 
                 onClick={onClose}
-                className="btn-industrial w-full bg-industrial-silver text-industrial-charcoal"
+                className="btn-industrial w-full bg-strawberry-red text-white py-4 rounded-2xl font-black uppercase"
               >
-                SAVE_PARAMETERS
+                SAVE_SWEETNESS 💖
               </button>
             </div>
           </motion.div>

@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { BlockchainProvider } from "@/context/BlockchainContext";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "METAL_TERMINAL | INDUSTRIAL_LIQUIDITY",
-  description: "Experience the pulse of the blockchain with Metal-Swap—advanced institutional-grade DeFi.",
+  title: "BerrySwap | Sweet Strawberry Liquidity 🍓",
+  description: "Experience the sweetness of the blockchain with BerrySwap—soft, dreamy DeFi.",
 };
 
 export default function RootLayout({
@@ -17,8 +14,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={inter.className}>
+    <html lang="en">
+      <body>
         <BlockchainProvider>
           {children}
           <Toaster richColors position="top-right" />

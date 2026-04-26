@@ -11,7 +11,7 @@ const stats = [
 
 export default function StatsBar() {
   return (
-    <div id="stats" className="py-12 border-y border-industrial-border bg-industrial-charcoal">
+    <div id="stats" className="py-12 border-y border-berry-border bg-soft-pink/30">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8">
         {stats.map((stat, i) => (
           <motion.div 
@@ -22,8 +22,8 @@ export default function StatsBar() {
             viewport={{ once: true }}
             className="text-center lg:text-left"
           >
-            <div className="text-[10px] uppercase font-mono tracking-widest text-industrial-gray mb-2">{stat.label}</div>
-            <div className="text-3xl font-black text-industrial-silver font-mono">{stat.value}</div>
+            <div className="text-[10px] uppercase font-bold tracking-widest text-deep-berry mb-2">{stat.label}</div>
+            <div className="text-3xl font-black text-strawberry-red">{stat.value}</div>
           </motion.div>
         ))}
       </div>
