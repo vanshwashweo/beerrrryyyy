@@ -7,7 +7,8 @@ import {
   Droplets, 
   Wallet,
   Loader2,
-  ArrowRightLeft
+  ArrowRightLeft,
+  Flower
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useBlockchain } from "@/hooks/useBlockchain";
