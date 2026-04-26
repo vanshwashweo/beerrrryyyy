@@ -1,45 +1,43 @@
-# 🧪 Metal-Swap
+# 🍓 BerrySwap
 
-![Metal-Swap Hero Banner](screenshots/dashboard.png)
+![BerrySwap Hero Banner](screenshots/dashboard.png)
 
 <div align="center">
-  <p><strong>Trade at the Speed of Blockchain. Atomic. Transparent. Interconnected.</strong></p>
+  <p><strong>The Sweetest DEX on Blockchain. Fresh Liquidity. Dreamy Swaps. 🎀</strong></p>
   
-  [![Metal-Swap CI](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml/badge.svg)](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml)
-  [![Netlify Deployment](https://img.shields.io/badge/Netlify-Deployed-black?style=flat&logo=netlify)](https://chimerical-malabi-f43e3e.netlify.app/)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
-  [![Network: Testnet](https://img.shields.io/badge/Network-Testnet-cyan.svg)](https://developers.stellar.org/docs/fundamentals-and-concepts/network-passphrases)
+  [![BerrySwap CI](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml/badge.svg)](https://github.com/Garvitk06/blockchain-swap/actions/workflows/ci.yml)
+  [![Netlify Deployment](https://img.shields.io/badge/Netlify-Deployed-ff4d6d?style=flat&logo=netlify)](https://chimerical-malabi-f43e3e.netlify.app/)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-ff85a2.svg)](https://opensource.org/licenses/MIT)
+  [![Network: Testnet](https://img.shields.io/badge/Network-Testnet-ffb3c1.svg)](https://developers.stellar.org/docs/fundamentals-and-concepts/network-passphrases)
 </div>
 
 ---
 
-### 🚀 [Live Demo](https://chimerical-malabi-f43e3e.netlify.app/)
+### 🌸 [Live Demo](https://chimerical-malabi-f43e3e.netlify.app/)
 
-Metal-Swap is an institutional-grade Decentralized Exchange (DEX) protocol built on the Blockchain network using Soroban smart contracts. It enables seamless, atomic trading and liquidity provision with a high-fidelity user interface.
+BerrySwap is a soft and dreamy Decentralized Exchange (DEX) protocol built on the Blockchain network using Soroban smart contracts. It enables sweet, atomic trading and liquidity provision with a high-fidelity "Coquette" aesthetic.
 
 ## ✨ Features
 
 - **Atomic Multi-Contract Execution**: Uses a dedicated Router contract to coordinate swaps across Token and Pool contracts in a single transaction.
-- **AMM Constant Product Formula**: Implements $x \times y = k$ logic with a 0.3% protocol fee for liquidity providers.
+- **AMM Constant Product Formula**: Implements $x \times y = k$ logic with a 0.3% protocol fee for liquidity providers (the Gardeners).
 - **Real-Time Event Streaming**: Sub-second trade awareness powered by Network event polling.
-- **Premium Solid Black UI**: High-fidelity trading desk built with Next.js 14, Framer Motion, and Tailwind CSS.
-- **Black and Cyan Aesthetics**: Professional light-themed design system with clean interfaces and vibrant accents.
+- **Premium Strawberry UI**: High-fidelity trading desk built with Next.js 14, Framer Motion, and Tailwind CSS.
+- **Dreamy Aesthetics**: Professional soft-pink themed design system with rounded interfaces and vibrant strawberry accents.
 
 ## 📱 Visual Showcase
 
-| Main Trading Dashboard | Mobile Interface & Health |
+| Main Trading Dashboard | Mobile Interface & Garden Control |
 |:---:|:---:|
-| ![Metal-Swap Dashboard](screenshots/dashboard.png) | ![Metal-Swap Admin](screenshots/admin.png) |
-
-
+| ![BerrySwap Dashboard](screenshots/dashboard.png) | ![BerrySwap Admin](screenshots/admin.png) |
 
 ## 🏗️ Technical Architecture
 
-Metal-Swap utilizes a hub-and-spoke execution model where the **Router** contract orchestrates interactions between standard tokens and liquidity reserves.
+BerrySwap utilizes a hub-and-spoke execution model where the **Router** contract orchestrates interactions between standard tokens and liquidity reserves.
 
 ```mermaid
 graph TD
-    User((User Wallet)) -->|1. swap_exact_tokens| Router[Router Contract]
+    User((GARDENER Wallet)) -->|1. swap_exact_tokens| Router[Router Contract]
     Router -->|2. transfer_from| TokenA[Token A Contract]
     Router -->|3. swap| Pool[Liquidity Pool Contract]
     Pool -->|4. mint/burn shares| Pool
@@ -53,15 +51,15 @@ graph TD
     end
 ```
 
-## 📜 Blockchain Protocol Registry (Testnet)
+## 📜 Berry Registry (Testnet)
 
 | Item | Value | Verification |
 |------|-------|:---:|
 | **Network** | Blockchain Testnet | [View Network](https://developers.stellar.org/docs/fundamentals-and-concepts/network-passphrases) |
-| **Token Asset Code** | `MTLSW` | - |
+| **Token Asset Code** | `BERRY` | - |
 | **Token Issuer Address** | `GBKNHIATMCYTFZZZUX347NF2SCH7MKMT7HS73HOVCC55CDJEI53I6S5A` | [Verify Issuer](https://stellar.expert/explorer/testnet/account/GBKNHIATMCYTFZZZUX347NF2SCH7MKMT7HS73HOVCC55CDJEI53I6S5A) |
 | **Router Contract ID** | `CBNKNOG37YHDBIAZDMDDLR2CVZ2KVJKASOM2APWSIFZ5ECGIRS3A6B55` | [Verify Router](https://stellar.expert/explorer/testnet/contract/CBNKNOG37YHDBIAZDMDDLR2CVZ2KVJKASOM2APWSIFZ5ECGIRS3A6B55) |
-| **Liquidity Pool ID** | `GBSDMBQCO3Q73LABJKLHVGRAIBKESOXBATZ5UTMJE6PMQ6N6X4CQPNBM` | [Verify Hub](https://stellar.expert/explorer/testnet/account/GBSDMBQCO3Q73LABJKLHVGRAIBKESOXBATZ5UTMJE6PMQ6N6X4CQPNBM) |
+| **Liquidity Pool ID** | `GBSDMBQCO3Q73LABJKLHVGRAIBKESOXBATZ5UTMJE6PMQ6N6X4CQPNBM` | [Verify Orchard](https://stellar.expert/explorer/testnet/account/GBSDMBQCO3Q73LABJKLHVGRAIBKESOXBATZ5UTMJE6PMQ6N6X4CQPNBM) |
 |**Sample Transaction Hash**| `17fe9879704a46ce0d2193e0ea1ed4263c2af3c8901ffa20bb3a1b11b8560cce` [Explorer Link] (https://stellar.expert/explorer/testnet/op/9322265170681857)|
 
 ## 🛠️ Tech Stack
@@ -81,7 +79,7 @@ graph TD
 ### 2. Local Setup
 ```bash
 # Clone the repository
-git clone https://github.com/vanshkarozkahai/mtlswap.git && cd mtlswap
+git clone https://github.com/Garvitk06/blockchain-swap.git && cd blockchain-swap
 
 # Setup Frontend
 cd frontend && npm install
@@ -97,17 +95,17 @@ cargo test
 ```
 
 ## 🧪 CI/CD Pipeline
-Metal-Swap uses GitHub Actions for automated verification. You can view the status badge at the top of this file. The pipeline ensures:
+BerrySwap uses GitHub Actions for automated verification. You can view the status badge at the top of this file. The pipeline ensures:
 - Rust toolchain (v1.81.0) compatibility.
 - successful WASM compilation for all contracts.
 - Frontend linting and type checking.
 
 ## 📄 License
 
-Metal-Swap is open-source software licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+BerrySwap is open-source software licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
 
 ---
 
 <div align="center">
-  Built with ❤️ for the Blockchain Community.
+  Built with ❤️ by the BerrySwap Team.
 </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Activity, Menu, X } from "lucide-react";
+import { Activity, Menu, X, Sparkles } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import { useBlockchain } from "@/hooks/useBlockchain";
@@ -12,41 +12,33 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 w-full z-[999] px-6 py-4">
-      <div className="max-w-7xl mx-auto plate px-6 py-3 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto bg-white/80 backdrop-blur-md plate px-8 py-3 flex items-center justify-between border-berry-border shadow-berry">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="p-2 recessed group-hover:brightness-125 transition-all">
-            <Activity size={20} className="text-industrial-silver" />
+          <div className="p-2 recessed bg-strawberry-cream group-hover:scale-110 transition-all rounded-xl">
+            <Activity size={20} className="text-strawberry-red" />
           </div>
-          <span className="font-bold text-xl tracking-tighter uppercase text-industrial-silver">MetalSwap</span>
+          <span className="font-bold text-2xl tracking-tighter text-strawberry-red font-accent">BerrySwap 🍓</span>
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-6 text-xs font-mono text-industrial-gray">
-          <Link href="/swap" className="hover:text-industrial-silver transition-colors">SWAP</Link>
-          <Link href="/liquidity" className="hover:text-industrial-silver transition-colors">LIQUIDITY</Link>
-          <Link href="/pool" className="hover:text-industrial-silver transition-colors">ANALYTICS</Link>
-          <Link href="/admin" className="hover:text-industrial-silver transition-colors border-l border-industrial-border pl-6">ADMIN</Link>
-          {address && (
-            <a 
-              href={`https://laboratory.blockchain.org/#account-creator?public_key=${address}`}
-              target="_blank" 
-              className="hidden lg:flex items-center gap-1 text-[9px] font-bold text-industrial-silver hover:underline transition-colors uppercase tracking-widest"
-            >
-              Get Testnet Tokens
-            </a>
-          )}
+        <div className="hidden md:flex items-center gap-8 text-xs font-black text-deep-berry/70">
+          <Link href="/swap" className="hover:text-strawberry-red transition-colors uppercase tracking-widest">BERRY_SWAP</Link>
+          <Link href="/liquidity" className="hover:text-strawberry-red transition-colors uppercase tracking-widest">THE_GARDEN</Link>
+          <Link href="/pool" className="hover:text-strawberry-red transition-colors uppercase tracking-widest">ORCHARD_STATS</Link>
+          <Link href="/admin" className="hover:text-strawberry-red transition-colors border-l border-strawberry-pink/30 pl-8 uppercase tracking-widest text-strawberry-red font-black">GARDEN_HUB 🎀</Link>
+          
           <button 
             onClick={connect}
             disabled={loading}
-            className="btn-industrial py-2"
+            className="btn-berry py-2 rounded-xl text-[10px] tracking-widest font-black shadow-berry active:scale-95 transition-all"
           >
-            {loading ? "PENDING..." : address ? `${address.slice(0,4)}...${address.slice(-4)}` : "CONNECT_TERMINAL"}
+            {loading ? "BREWING..." : address ? `${address.slice(0,4)}...${address.slice(-4)}` : "CONNECT_BASKET ✨"}
           </button>
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-industrial-gray" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X /> : <Menu />}
+        <button className="md:hidden text-strawberry-red p-2 plate border-strawberry-pink/30" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
@@ -55,18 +47,18 @@ export default function Navbar() {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden absolute top-20 left-6 right-6 plate p-6 flex flex-col gap-4 text-center font-mono"
+          className="md:hidden absolute top-24 left-6 right-6 plate bg-white p-8 flex flex-col gap-6 text-center font-bold shadow-2xl border-berry-border"
         >
-          <Link href="/swap" onClick={() => setIsOpen(false)} className="text-industrial-gray text-sm">SWAP TOKENS</Link>
-          <Link href="/liquidity" onClick={() => setIsOpen(false)} className="text-industrial-gray text-sm">ADD LIQUIDITY</Link>
-          <Link href="/pool" onClick={() => setIsOpen(false)} className="text-industrial-gray text-sm">PROTOCOL ANALYTICS</Link>
-          <Link href="/admin" onClick={() => setIsOpen(false)} className="text-industrial-silver font-bold">ADMIN HUB</Link>
+          <Link href="/swap" onClick={() => setIsOpen(false)} className="text-deep-berry hover:text-strawberry-red text-sm tracking-widest uppercase">BERRY_SWAP 🍓</Link>
+          <Link href="/liquidity" onClick={() => setIsOpen(false)} className="text-deep-berry hover:text-strawberry-red text-sm tracking-widest uppercase">THE_GARDEN 🌸</Link>
+          <Link href="/pool" onClick={() => setIsOpen(false)} className="text-deep-berry hover:text-strawberry-red text-sm tracking-widest uppercase">ORCHARD_STATS 🧺</Link>
+          <Link href="/admin" onClick={() => setIsOpen(false)} className="text-strawberry-red font-black text-sm tracking-widest uppercase">GARDEN_HUB 🎀</Link>
           <button 
              onClick={() => { connect(); setIsOpen(false); }}
              disabled={loading}
-             className="btn-industrial w-full"
+             className="btn-berry w-full rounded-xl py-4 shadow-berry"
           >
-             {loading ? "PENDING..." : address ? `${address.slice(0,4)}...${address.slice(-4)}` : "CONNECT_TERMINAL"}
+             {loading ? "BREWING..." : address ? `${address.slice(0,4)}...${address.slice(-4)}` : "CONNECT_BASKET ✨"}
           </button>
         </motion.div>
       )}

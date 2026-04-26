@@ -20,21 +20,21 @@ export default function LiveFeed() {
 
   const getEventIcon = (type: string) => {
     switch (type) {
-      case "swap": return <ArrowRightLeft size={14} className="text-industrial-silver" />;
-      case "deposit": return <PlusCircle size={14} className="text-industrial-silver" />;
-      case "withdraw": return <MinusCircle size={14} className="text-industrial-gray" />;
-      case "transfer": return <Send size={14} className="text-industrial-gray" />;
-      default: return <Radio size={14} className="text-industrial-gray" />;
+      case "swap": return <ArrowRightLeft size={14} className="text-strawberry-red" />;
+      case "deposit": return <PlusCircle size={14} className="text-strawberry-red" />;
+      case "withdraw": return <MinusCircle size={14} className="text-strawberry-pink" />;
+      case "transfer": return <Send size={14} className="text-strawberry-pink" />;
+      default: return <Radio size={14} className="text-strawberry-pink" />;
     }
   };
 
   const getEventLabel = (type: string) => {
     switch (type) {
-      case "swap": return "SWAP_EXECUTION";
-      case "deposit": return "LIQUIDITY_ADD";
-      case "withdraw": return "LIQUIDITY_REMOVE";
-      case "transfer": return "ASSET_TRANSFER";
-      default: return "SYSTEM_EVENT";
+      case "swap": return "SWEET_SWAP 🍓";
+      case "deposit": return "GARDEN_SEED 🌸";
+      case "withdraw": return "GARDEN_HARVEST 🧺";
+      case "transfer": return "BERRY_GIFT 🎀";
+      default: return "GARDEN_EVENT";
     }
   };
 
@@ -42,34 +42,34 @@ export default function LiveFeed() {
     return (
       <button 
         onClick={() => setIsCollapsed(false)}
-        className="fixed top-24 right-4 md:right-6 plate p-3 hover:brightness-125 active:scale-95 transition-all z-[100] shadow-xl"
+        className="fixed top-24 right-4 md:right-6 plate p-4 bg-white hover:scale-110 active:scale-95 transition-all z-[100] shadow-berry border-berry-border"
       >
-        <Radio size={20} className={isConnected ? "text-industrial-silver animate-pulse" : "text-industrial-gray"} />
+        <Radio size={24} className={isConnected ? "text-strawberry-red animate-pulse" : "text-deep-berry/30"} />
       </button>
     );
   }
 
   return (
-    <div className="fixed top-24 right-4 md:right-6 w-[280px] md:w-[320px] max-h-[calc(100vh-140px)] plate z-[100] flex flex-col shadow-2xl">
-      <div className="p-4 border-b border-industrial-border flex items-center justify-between bg-industrial-charcoal">
+    <div className="fixed top-24 right-4 md:right-6 w-[280px] md:w-[320px] max-h-[calc(100vh-140px)] plate bg-white z-[100] flex flex-col shadow-berry border-berry-border overflow-hidden">
+      <div className="p-4 border-b border-strawberry-pink/20 flex items-center justify-between bg-strawberry-cream/30">
         <div className="flex items-center gap-2">
-          <div className={`w-2 h-2 ${isConnected ? "bg-industrial-silver animate-pulse" : "bg-industrial-gray"}`} />
-          <span className="text-[10px] font-mono font-black uppercase tracking-widest text-industrial-gray">TERMINAL_FEED</span>
+          <div className={`w-2 h-2 rounded-full ${isConnected ? "bg-strawberry-red animate-pulse" : "bg-deep-berry/20"}`} />
+          <span className="text-[10px] font-black uppercase tracking-widest text-deep-berry/70">BERRY_WATCH 🍓</span>
         </div>
         <div className="flex items-center gap-1">
           <button 
             onClick={() => setIsSoundEnabled(!isSoundEnabled)}
-            className={`p-1.5 recessed transition-all ${isSoundEnabled ? "brightness-125" : "text-industrial-gray"}`}
+            className={`p-1.5 rounded-xl transition-all ${isSoundEnabled ? "bg-strawberry-cream text-strawberry-red" : "text-deep-berry/30 hover:bg-strawberry-cream"}`}
           >
-             <Radio size={12} />
+             <Radio size={14} />
           </button>
-          <button onClick={() => setIsCollapsed(true)} className="p-1.5 recessed hover:brightness-125 text-industrial-gray transition-all">
-            <X size={14} />
+          <button onClick={() => setIsCollapsed(true)} className="p-1.5 text-deep-berry/30 hover:bg-strawberry-cream hover:text-strawberry-red transition-all rounded-xl">
+            <X size={16} />
           </button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-2 recessed bg-industrial-recessed/30 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-white custom-scrollbar">
         <AnimatePresence mode="popLayout" initial={false}>
           {events.length > 0 ? (
             events.map((event) => (
@@ -79,12 +79,12 @@ export default function LiveFeed() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="p-3 plate bg-industrial-steel/50 hover:brightness-110 transition-all group relative overflow-hidden"
+                className="p-4 plate bg-white border-strawberry-pink/10 hover:border-strawberry-pink/40 hover:shadow-md transition-all group relative overflow-hidden"
               >
-                <div className="flex justify-between items-start mb-2">
+                <div className="flex justify-between items-start mb-3">
                   <div className="flex items-center gap-2">
                     {getEventIcon(event.type)}
-                    <span className="text-[9px] font-mono font-black tracking-tighter text-industrial-silver uppercase">
+                    <span className="text-[10px] font-black tracking-tight text-strawberry-red uppercase">
                       {getEventLabel(event.type)}
                     </span>
                   </div>
@@ -93,37 +93,37 @@ export default function LiveFeed() {
                     target="_blank"
                     className="opacity-0 group-hover:opacity-100 transition-opacity"
                   >
-                    <ExternalLink size={10} className="text-industrial-gray hover:text-industrial-silver" />
+                    <ExternalLink size={12} className="text-deep-berry/30 hover:text-strawberry-red" />
                   </a>
                 </div>
                 
-                <div className="flex flex-col gap-1 font-mono">
-                  <div className="text-[9px] text-industrial-gray">
-                    USR: <span className="text-industrial-silver">{event.user.slice(0, 6)}...{event.user.slice(-4)}</span>
+                <div className="flex flex-col gap-1.5">
+                  <div className="text-[10px] text-deep-berry/60 font-medium">
+                    GARDENER: <span className="text-deep-berry font-black">{event.user.slice(0, 6)}...{event.user.slice(-4)}</span>
                   </div>
-                  <div className="text-[10px] font-bold truncate text-industrial-silver uppercase">
+                  <div className="text-[11px] font-black truncate text-strawberry-red uppercase tracking-tight">
                     {event.type === 'swap' ? (
-                       <span>{Number(event.data.amountIn) / 1e7} XLM → {Number(event.data.amountOut) / 1e7} BSWP</span>
+                       <span>{Number(event.data.amountIn) / 1e7} WILD → {Number(event.data.amountOut) / 1e7} BERRY</span>
                     ) : event.type === 'deposit' ? (
-                       <span>ADD: {Number(event.data.amountA) / 1e7} / {Number(event.data.amountB) / 1e7}</span>
+                       <span>SEED: {Number(event.data.amountA) / 1e7} / {Number(event.data.amountB) / 1e7}</span>
                     ) : (
-                       <span>SYS: ACTIVITY_DETECTED</span>
+                       <span>SWEET_ACTIVITY_DETECTED</span>
                     )}
                   </div>
                 </div>
               </motion.div>
             ))
           ) : (
-            <div className="h-40 flex flex-col items-center justify-center text-industrial-gray gap-3">
-               <Radio size={32} className="opacity-20 animate-pulse" />
-               <p className="text-[10px] uppercase font-mono font-black tracking-[0.2em] opacity-40">LISTENING...</p>
+            <div className="h-40 flex flex-col items-center justify-center text-strawberry-pink gap-3">
+               <Radio size={40} className="opacity-30 animate-pulse" />
+               <p className="text-[10px] uppercase font-black tracking-[0.2em] opacity-50">HEARING_FLOWERS...</p>
             </div>
           )}
         </AnimatePresence>
       </div>
 
-      <div className="p-2 bg-industrial-charcoal border-t border-industrial-border text-center">
-         <p className="text-[8px] text-industrial-gray font-mono uppercase tracking-widest">SUBSCRIBED_TO_SOROBAN_EVENTS</p>
+      <div className="p-3 bg-strawberry-cream/30 border-t border-strawberry-pink/20 text-center">
+         <p className="text-[9px] text-deep-berry/50 font-black uppercase tracking-[0.2em]">SUBSCRIBED_TO_GARDEN_VINES</p>
       </div>
     </div>
   );

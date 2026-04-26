@@ -18,7 +18,7 @@ export default function WalletInitCard() {
     if (!address) return;
     setChecking(true);
     try {
-      const result = await checkAssetTrust("MTLSW");
+      const result = await checkAssetTrust("BERRY");
       setHasTrust(result);
     } catch (e) {
       setHasTrust(false);
@@ -44,44 +44,44 @@ export default function WalletInitCard() {
   };
 
   return (
-    <div className="bg-black p-8 rounded-[32px] border border-white/10 shadow-sm relative overflow-hidden group">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-950/20 rounded-full -mr-16 -mt-16 group-hover:bg-emerald-100 transition-colors" />
+    <div className="bg-white p-8 plate border-berry-border relative overflow-hidden group font-bold">
+      <div className="absolute -top-4 -right-4 text-4xl rotate-12 opacity-10 group-hover:opacity-20 transition-opacity">🍓</div>
       
       <div className="flex justify-between items-center mb-6 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-emerald-950/20 rounded-2xl">
-            <ShieldCheck className="text-emerald-500" />
+          <div className="p-3 bg-strawberry-cream rounded-2xl">
+            <ShieldCheck className="text-strawberry-red" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-slate-50">Account Activation</h3>
-            <p className="text-xs text-slate-400 font-medium">Verify and authorize protocol assets</p>
+            <h3 className="text-xl font-black text-strawberry-red uppercase tracking-tight">SWEET_AUTHORIZATION 🎀</h3>
+            <p className="text-xs text-deep-berry/70 font-black uppercase">VERIFY_GARDEN_TRUSTLINE</p>
           </div>
         </div>
         {checking ? (
-          <Loader2 className="animate-spin text-slate-300" size={16} />
+          <Loader2 className="animate-spin text-strawberry-pink" size={16} />
         ) : (
           <StatusBadge type={hasTrust ? "success" : "warning"}>
-            {hasTrust ? "Authorized" : "Inactive"}
+            {hasTrust ? "SWEETENED" : "UNAUTHORIZED"}
           </StatusBadge>
         )}
       </div>
 
       <div className="space-y-4 relative z-10">
-        <div className="p-5 rounded-2xl bg-black border border-white/10">
+        <div className="p-5 rounded-2xl recessed bg-strawberry-cream/30 border border-strawberry-pink/10">
           <div className="flex items-start gap-3">
             {hasTrust ? (
-              <Sparkles className="text-emerald-500 mt-1" size={18} />
+              <Sparkles className="text-strawberry-red mt-1" size={18} />
             ) : (
-              <AlertCircle className="text-amber-500 mt-1" size={18} />
+              <AlertCircle className="text-strawberry-pink mt-1" size={18} />
             )}
             <div>
-              <h4 className="text-sm font-bold text-slate-50 mb-1">
-                {hasTrust ? "Wallet is Ready" : "Authorization Required"}
+              <h4 className="text-sm font-black text-strawberry-red mb-1 uppercase">
+                {hasTrust ? "GARDEN_READY" : "TRUST_REQUIRED"}
               </h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-[10px] text-deep-berry/70 leading-relaxed uppercase font-black">
                 {hasTrust 
-                  ? "Your account is successfully linked to the MTLSW token gate. You can now receive assets and seed market liquidity."
-                  : "Every Market Maker account must explicitly trust the protocol's tokens before it can receive them or place DEX orders."}
+                  ? "YOUR_BASKET_IS_SUCCESSFULLY_LINKED_TO_THE_BERRY_GARDEN. YOU_CAN_NOW_PICK_FRUITS_AND_SEED_MARKET_LIQUIDITY."
+                  : "EVERY_GARDENER_MUST_EXPLICITLY_TRUST_THE_PROTOCOLS_BERRIES_BEFORE_THEY_CAN_RECEIVE_THEM."}
               </p>
             </div>
           </div>
@@ -91,21 +91,21 @@ export default function WalletInitCard() {
           <button
             onClick={handleInit}
             disabled={loading || checking}
-            className="w-full py-4 bg-emerald-600 text-white rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-emerald-700 shadow-lg transition-all active:scale-[0.98] disabled:opacity-50"
+            className="w-full py-4 bg-strawberry-red text-white rounded-2xl font-black flex items-center justify-center gap-2 hover:scale-[1.02] shadow-berry transition-all active:scale-[0.98] disabled:opacity-50 uppercase tracking-widest text-xs"
           >
             {loading ? (
               <Loader2 className="animate-spin" size={20} />
             ) : (
               <>
-                Initialize Wallet
+                INITIALIZE_BASKET ✨
               </>
             )}
           </button>
         )}
         
         {hasTrust && (
-          <div className="w-full py-4 bg-black text-emerald-600 border border-emerald-900/30 rounded-2xl font-bold flex items-center justify-center gap-2">
-            <ShieldCheck size={20} /> Initialization Complete
+          <div className="w-full py-4 bg-white text-strawberry-red border border-strawberry-pink/30 rounded-2xl font-black flex items-center justify-center gap-2 uppercase tracking-widest text-xs shadow-inner">
+            <ShieldCheck size={20} /> INITIALIZATION_COMPLETE 🎀
           </div>
         )}
       </div>
