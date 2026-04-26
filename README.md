@@ -79,7 +79,7 @@ graph TD
 ### 2. Local Setup
 ```bash
 # Clone the repository
-git clone https://github.com/Garvitk06/blockchain-swap.git && cd blockchain-swap
+git clone https://github.com/vanshwashweo/beerrrryyyy.git && cd beerrrryyyy
 
 # Setup Frontend
 cd frontend && npm install
